@@ -103,35 +103,14 @@ dialog input{min-width:0;padding:6px 8px;border:1px solid var(--line);border-rad
      直接書き換えてもOK / 직접 고쳐도 돼요 (ja = 日本語画面, ko = 한국어 화면) -->
 <script>
 window.VIDEOS = /*VIDEOS_START*/{
-  "f1": {
-    "ja": "https://youtu.be/EZ5RGA2UULE?si=T_cZ834IjFIye0QS",
-    "ko": ""
-  },
-  "f2": {
-    "ja": "",
-    "ko": ""
-  },
-  "f3": {
-    "ja": "",
-    "ko": ""
-  },
-  "f4": {
-    "ja": "",
-    "ko": ""
-  },
-  "f5": {
-    "ja": "",
-    "ko": ""
-  }
+  "f1": { "ja": "", "ko": "" },
+  "f2": { "ja": "", "ko": "" },
+  "f3": { "ja": "", "ko": "" },
+  "f4": { "ja": "", "ko": "" },
+  "f5": { "ja": "", "ko": "" }
 }/*VIDEOS_END*/;
 </script>
-<!-- Supabase 연결: Publishable key는 브라우저 공개용이며, 실제 수정 권한은 DB의 RLS 정책으로 제한합니다. -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://yoswmomuxxpvdqbpjtzn.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_vTfXFmw8lu8_MYmYqGuE0w_3UB5yS_M';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
 const STACK = ['Java 21', 'Spring Boot 4.0.10', 'Spring Security', 'MyBatis', 'MySQL', 'Thymeleaf', 'Gradle'];
 
 /* 글자는 모두 여기에 있어요 (ja = 일본어, ko = 한국어) */
@@ -149,16 +128,6 @@ const L = {
   empty: '動画を準備中です', hint: 'ここにデモ動画が入ります',
   foot: 'MY SHOP · Spring Boot ショッピングモール プロジェクト',
   set: '🎬 リンク設定', jl: '日本語', kl: '한국어', cl: '閉じる',
-  modalNote: 'Supabaseに保存すると、すべての訪問者に同じ動画リンクが表示されます。',
-  authChecking: 'ログイン状態を確認しています...', authEmail: '管理者メールアドレス', authPassword: 'パスワード',
-  authLogin: '管理者ログイン', authLogout: 'ログアウト', authLoggedIn: '管理者ログイン中: ', authLoggedInFallback: 'ログイン済み',
-  authRequired: 'ログインしていません。動画リンクの編集には管理者ログインが必要です。',
-  saveNote: '保存ボタンを押すと、Supabaseが管理者アカウントの権限を確認してからデータベースに保存します。',
-  saveButton: 'Supabaseに保存', loginRequired: '先に管理者メールアドレスとパスワードでログインしてください。',
-  loginMissing: '管理者メールアドレスとパスワードを入力してください。', loginFailed: 'ログインに失敗しました: ',
-  loginSuccess: '管理者ログインに成功しました。', logoutFailed: 'ログアウトに失敗しました: ', logoutSuccess: 'ログアウトしました。',
-  saveFailed: '保存に失敗しました: ', saveFailedHelp: ' (テーブル構造と管理者RLSポリシーを確認してください。)',
-  saveSuccess: '保存しました！動画リンクがすべての訪問者に反映されます。',
   dt: 'YouTube デモ動画リンクの設定',
   dh: 'youtu.be/… または youtube.com/watch?v=… または11文字のIDを入力します。日本語・韓国語のどちらか片方だけでも構いません。',
   ap: '適用して index.html をダウンロード',
@@ -187,16 +156,6 @@ const L = {
   empty: '영상을 준비 중이에요', hint: '시연 영상이 여기에 들어가요',
   foot: 'MY SHOP · Spring Boot 쇼핑몰 프로젝트',
   set: '🎬 링크 설정', jl: '日本語', kl: '한국어', cl: '닫기',
-  modalNote: 'Supabase에 저장하면 모든 방문자에게 같은 영상 링크가 표시됩니다.',
-  authChecking: '로그인 상태를 확인하고 있습니다...', authEmail: '관리자 이메일', authPassword: '비밀번호',
-  authLogin: '관리자 로그인', authLogout: '로그아웃', authLoggedIn: '관리자 로그인 상태: ', authLoggedInFallback: '로그인됨',
-  authRequired: '로그인하지 않았습니다. 영상 링크 수정은 관리자 로그인 후 가능합니다.',
-  saveNote: '저장 버튼을 누르면 로그인한 관리자 계정의 권한을 Supabase가 확인한 뒤 데이터베이스에 저장합니다.',
-  saveButton: 'Supabase에 저장', loginRequired: '먼저 관리자 이메일과 비밀번호로 로그인해 주세요.',
-  loginMissing: '관리자 이메일과 비밀번호를 입력해 주세요.', loginFailed: '로그인 실패: ',
-  loginSuccess: '관리자 로그인에 성공했습니다.', logoutFailed: '로그아웃 실패: ', logoutSuccess: '로그아웃했습니다.',
-  saveFailed: '저장 실패: ', saveFailedHelp: ' (테이블 구조와 관리자 RLS 정책을 확인해 주세요.)',
-  saveSuccess: '저장 완료! 모든 방문자에게 영상 링크가 반영됩니다.',
   dt: 'YouTube 시연 영상 링크 설정',
   dh: 'youtu.be/… 또는 youtube.com/watch?v=… 또는 11자리 ID를 입력해요. 일본어·한국어 중 한쪽만 적어도 돼요.',
   ap: '적용하고 index.html 다운로드',
@@ -268,151 +227,64 @@ function drawVideo(fig) {
     el.controls = true; el.preload = 'metadata'; el.src = v; frame.append(el);
   } else if (ytId(v)) {
     const el = document.createElement('iframe');
-    // YouTube 오류 153 방지: Referer 정책을 먼저 설정한 뒤 iframe URL을 지정합니다.
-    el.title = 'demo';
-    el.loading = 'lazy';
-    el.referrerPolicy = 'strict-origin-when-cross-origin';
-    el.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-    el.allowFullscreen = true;
-    el.src = 'https://www.youtube.com/embed/' + ytId(v);
-    frame.append(el);
+    el.src = 'https://www.youtube-nocookie.com/embed/' + ytId(v);
+    el.title = 'demo'; el.loading = 'lazy'; el.referrerPolicy = 'strict-origin-when-cross-origin';
+    el.allow = 'encrypted-media; picture-in-picture; fullscreen'; el.allowFullscreen = true; frame.append(el);
   } else {
     frame.innerHTML = `<div class="empty"><p>${t.empty}</p><small>${t.hint}</small></div>`;
   }
 }
 
-/* ===== Supabase 기반 영상 링크 설정 ===== */
+/* ===== 링크 설정 창: 링크를 넣고 '적용'을 누르면 화면에 바로 반영되고, 링크가 들어간 새 index.html 이 내려받아져요 ===== */
 const dlg = $('#dlg');
-const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let currentUser = null;
-
-async function loadVideoLinks() {
-  const { data, error } = await supabaseClient
-    .from('video_links')
-    .select('id, ja_url, ko_url');
-  if (error) {
-    console.error('Supabase 영상 링크 조회 실패:', error.message);
-    return;
-  }
-  if (data && data.length) {
-    const loaded = {};
-    data.forEach(row => {
-      loaded[row.id] = { ja: row.ja_url || '', ko: row.ko_url || '' };
-    });
-    // DB에 존재하는 영상 슬롯만 덮어씁니다.
-    Object.keys(loaded).forEach(key => {
-      window.VIDEOS[key] = { ...(window.VIDEOS[key] || { ja: '', ko: '' }), ...loaded[key] };
-    });
-    render();
-  }
-}
-
-async function refreshAuthState() {
-  const { data } = await supabaseClient.auth.getSession();
-  currentUser = data.session?.user || null;
-  const state = $('#authState');
-  const loginBox = $('#loginBox');
-  const logoutBtn = $('#logoutBtn');
-  if (!state) return;
-  if (currentUser) {
-    state.textContent = L[lang].authLoggedIn + (currentUser.email || L[lang].authLoggedInFallback);
-    loginBox.hidden = true;
-    logoutBtn.hidden = false;
-  } else {
-    state.textContent = L[lang].authRequired;
-    loginBox.hidden = false;
-    logoutBtn.hidden = true;
-  }
-}
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function openDlg(focusKey) {
   const t = L[lang];
-  dlg.innerHTML = `<form method="dialog"><h2>${t.dt}</h2>
-    <p class="dnote">${t.modalNote}</p>
-    <p id="authState" class="dnote">${t.authChecking}</p>
-    <div id="loginBox">
-      <label>${t.authEmail}<input id="adminEmail" type="email" autocomplete="username" placeholder="${t.authEmail}"></label>
-      <label>${t.authPassword}<input id="adminPassword" type="password" autocomplete="current-password" placeholder="${t.authPassword}"></label>
-      <div class="dbtn"><button type="button" id="loginBtn">${t.authLogin}</button></div>
-    </div>
-    <div class="dbtn"><button type="button" id="logoutBtn" hidden>${t.authLogout}</button></div>` +
+  dlg.innerHTML = `<form method="dialog"><h2>${t.dt}</h2><p>${t.dh}</p>` +
     t.f.map((f, i) => {
       const k = 'f' + (i + 1), e = (window.VIDEOS || {})[k] || {};
       return `<fieldset><legend>${f.t}</legend>` +
         `<label>${t.jl}<input data-k="${k}" data-l="ja" value="${esc(e.ja)}" placeholder="https://youtu.be/..."></label>` +
         `<label>${t.kl}<input data-k="${k}" data-l="ko" value="${esc(e.ko)}" placeholder="https://youtu.be/..."></label></fieldset>`;
     }).join('') +
-    `<p class="dnote">${t.saveNote}</p>
-    <div class="dbtn"><button type="button" id="dApply">${t.saveButton}</button><button value="close">${t.cl}</button></div>
-    <p id="saveStatus" class="dnote" aria-live="polite"></p></form>`;
-  $('#loginBtn').onclick = loginAdmin;
-  $('#logoutBtn').onclick = logoutAdmin;
+    `<p class="dnote">${t.an}</p><div class="dbtn"><button type="button" id="dApply">${t.ap}</button><button value="close">${t.cl}</button></div></form>`;
   $('#dApply').onclick = applyLinks;
   dlg.showModal();
-  refreshAuthState();
   const first = focusKey && dlg.querySelector(`[data-k=${focusKey}][data-l=${lang}]`);
   if (first) first.focus();
 }
 
-async function loginAdmin() {
-  const email = $('#adminEmail').value.trim();
-  const password = $('#adminPassword').value;
-  const status = $('#saveStatus');
-  if (!email || !password) { status.textContent = L[lang].loginMissing; return; }
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) { status.textContent = L[lang].loginFailed + error.message; return; }
-  currentUser = data.user;
-  $('#adminPassword').value = '';
-  await refreshAuthState();
-  status.textContent = L[lang].loginSuccess;
-}
-
-async function logoutAdmin() {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) { $('#saveStatus').textContent = L[lang].logoutFailed + error.message; return; }
-  currentUser = null;
-  await refreshAuthState();
-  $('#saveStatus').textContent = L[lang].logoutSuccess;
-}
-
 async function applyLinks() {
   const t = L[lang], next = {};
-  dlg.querySelectorAll('input[data-k]').forEach(i => { (next[i.dataset.k] = next[i.dataset.k] || {})[i.dataset.l] = i.value.trim(); });
-  const bad = Object.values(next).some(e => [e.ja, e.ko].some(v => v && !/\.(mp4|webm)(?:\?.*)?$/i.test(v) && !ytId(v)));
-  if (bad) { $('#saveStatus').textContent = t.bad; return; }
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  if (!sessionData.session) {
-    $('#saveStatus').textContent = t.loginRequired;
-    return;
-  }
-  const rows = Object.keys(next).map(key => ({
-    id: key,
-    ja_url: next[key].ja || '',
-    ko_url: next[key].ko || '',
-    updated_at: new Date().toISOString()
-  }));
-  const { error } = await supabaseClient
-    .from('video_links')
-    .upsert(rows, { onConflict: 'id' });
-  if (error) {
-    $('#saveStatus').textContent = t.saveFailed + error.message + t.saveFailedHelp;
-    return;
-  }
-  window.VIDEOS = next;
-  render();
-  $('#saveStatus').textContent = t.saveSuccess;
-}
+  dlg.querySelectorAll('input').forEach(i => { (next[i.dataset.k] = next[i.dataset.k] || {})[i.dataset.l] = i.value.trim(); });
+  const bad = Object.values(next).some(e => [e.ja, e.ko].some(v => v && !/\.(mp4|webm)$/i.test(v) && !ytId(v)));
+  if (bad) { alert(t.bad); return; }
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-  currentUser = session?.user || null;
-  if ($('#authState')) refreshAuthState();
-});
+  window.VIDEOS = next;           // 이 화면에 바로 반영
+  render();
+
+  try {                           // 링크를 끼워 넣은 새 index.html 만들기 (원본 파일을 다시 읽어서 VIDEOS 부분만 바꿔요)
+    const res = await fetch(location.href.split('#')[0].split('?')[0], { cache: 'no-store' });
+    const src = await res.text();
+    if (!res.ok || !src.includes('/*VIDEOS_START*/')) throw new Error('source');
+    const json = JSON.stringify(next, null, 2).replace(/</g, '\\u003c');
+    const out = src.replace(/\/\*VIDEOS_START\*\/[\s\S]*?\/\*VIDEOS_END\*\//, () => '/*VIDEOS_START*/' + json + '/*VIDEOS_END*/');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([out], { type: 'text/html' }));
+    a.download = 'index.html';
+    document.body.append(a); a.click(); a.remove();
+    dlg.close();
+    alert(t.ok);
+  } catch (e) {
+    alert(t.ff);
+  }
+}
 
 $('#setBtn').onclick = () => openDlg();
 
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; localStorage.setItem('lang', lang); render(); });
 render();
-loadVideoLinks();
 </script>
 </body>
 </html>
